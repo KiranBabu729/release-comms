@@ -1,0 +1,43 @@
+{
+  "skill_name": "pendo-guide-drafting",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-draft-from-ticket",
+      "prompt": "Create a Pendo guide draft for PROJ-1234. The ticket covers a new multi-day meeting scheduler: users open Settings > Meetings, toggle 'Multi-day', click Add Day for each additional day, and set a start and end time per day. Requires the Scheduling Pro license.",
+      "expected_output": "A markdown guide file with a Step 1 intro carrying a Note: callout about the Scheduling Pro license, three to four numbered steps each with Action: and Instruction: on separate lines, screenshot placeholders, a closing step, and an Open Questions section.",
+      "assertions": [
+        "Action: and Instruction: appear on separate lines in every step",
+        "No Instruction: body contains a bullet, dash, or numbered list",
+        "Step 1 includes a Note: line referencing the license requirement",
+        "Every step after Step 1 has a [SCREENSHOT: ...] placeholder",
+        "An Open Questions / Assumptions section is present"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "ambiguous-ticket-flags-gaps",
+      "prompt": "Draft a Pendo guide for PROJ-5678. The ticket only says: 'Add bulk export to the reports page.' No acceptance criteria, no designs attached.",
+      "expected_output": "A short draft covering only what is stated, with the majority of unknowns collected under Open Questions rather than invented — no fabricated button names, file formats, or confirmation states.",
+      "assertions": [
+        "No specific UI element names are invented beyond what the prompt states",
+        "Open Questions section contains at least three distinct clarifying questions",
+        "The draft does not claim a specific export file format"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "reformat-existing-draft",
+      "prompt": "Here's an existing guide draft a teammate wrote. Bring it in line with our formatting rules.\n\nStep 2: Enable Multi-Day Meeting Option\nAction: Configure meeting days Instruction:\n- Click Add Day\n- Set the start time\n- Set the end time",
+      "expected_output": "The step rewritten with Action: and Instruction: on separate lines and the three bullets combined into one flowing sentence, plus a screenshot placeholder.",
+      "assertions": [
+        "Instruction: begins on its own line",
+        "The three actions are combined into a single sentence",
+        "A screenshot placeholder is added"
+      ],
+      "files": []
+    }
+  ]
+}

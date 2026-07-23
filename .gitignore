@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Local agent state
+.claude/settings.local.json
+
+# Eval run artifacts
+*-workspace/
+feedback.json
+
+# Packaged skills
+*.zip
+*.skill
+
+# Secrets
+.env
+.env.*
