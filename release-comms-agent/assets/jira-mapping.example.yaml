@@ -1,0 +1,65 @@
+# Jira field mapping. Copy to jira-mapping.yaml and edit.
+# Find custom field IDs with: GET /rest/api/3/field
+
+instance:
+  base_url: https://yourcompany.atlassian.net
+  auth: env:JIRA_API_TOKEN
+  api_version: "3"
+
+scope:
+  include_projects: [PLAT, MOB, API]
+  exclude_projects: [INFRA, TOOLS, SEC-INTERNAL]
+
+release_window:
+  # How "shipped this week" is determined. fix_version is more reliable
+  # where discipline exists; resolved_date is the fallback.
+  strategy: fix_version          # fix_version | resolved_date
+  fix_version_pattern: '^\d{4}-W\d{2}$'
+  resolved_statuses: [Done, Closed, Released]
+  resolutions_counted_as_shipped: [Done, Fixed]
+  resolutions_excluded: ["Won't Do", Duplicate, "Cannot Reproduce", Reverted]
+
+fields:
+  client_account: customfield_10042      # the field that makes this project worth building
+  customer_facing_summary: customfield_10077   # optional; overrides generated title if present
+  design_link: customfield_10091         # Figma node URL, if your teams record it
+  feature_flag_key: customfield_10103
+  security_level: security               # Jira's native security level field
+  severity: customfield_10055
+  reporter_email: reporter.emailAddress
+
+category_rules:
+  # Deterministic first. Anything unmatched goes to the classifier prompt.
+  new_feature:
+    issue_types: [Story, New Feature]
+    labels_any: [client-facing]
+  enhancement:
+    issue_types: [Improvement]
+  bug_fix:
+    issue_types: [Bug, Defect]
+  security:
+    labels_any: [security, vulnerability, cve, appsec]
+    security_level_set: true
+    project_keys: [SEC-INTERNAL]
+  internal:
+    issue_types: [Task, Spike, Chore, Sub-task]
+    labels_any: [internal, tech-debt, ci, refactor]
+  reverted:
+    labels_any: [reverted, rollback]
+
+flags:
+  # Merged is not released. Without this, premature announcements are inevitable.
+  source: jira_field              # jira_field | launchdarkly | none
+  field: customfield_10103
+  announce_only_when: on          # on | partial_or_on
+
+attribution:
+  priority_chain:
+    - custom_field
+    - linked_support_ticket
+    - label
+    - reporter_domain
+    - text_extraction
+  linked_ticket_link_types: ["is caused by", "relates to"]
+  label_prefix: "acct-"
+  text_extraction_max_confidence: medium

@@ -1,0 +1,36 @@
+# What never reaches clients. Keep this file readable —
+# a security policy nobody can read is a security policy nobody audits.
+
+profiles:
+  resource_centre:
+    suppress_categories: [security, internal, reverted]
+    suppress_when:
+      - flag_state_in: [off, partial]
+        reason: not_fully_released
+      - label_any: [do-not-announce, internal-only, poc]
+        reason: explicitly_marked
+      - resolution_in: ["Won't Do", Duplicate, "Cannot Reproduce"]
+        reason: not_shipped
+      - fix_version_outside_window: true
+        reason: timing_mismatch
+    standing_line_when_suppressed:
+      categories: [security, internal]
+      text: "We also made routine security and performance improvements."
+
+  internal_email:
+    # CSMs need the full picture. Suppress almost nothing; mark instead.
+    suppress_categories: []
+    mark_do_not_relay: [security]
+    include_withheld_section: true
+
+security:
+  never_generate_relay_snippet: true
+  never_describe_vulnerability: true
+  # Enforced at the render boundary, not left to prompt discipline.
+  null_client_fields_at_render: true
+
+dead_rule_check:
+  # A rule that silently stopped matching is indistinguishable from one that works.
+  enabled: true
+  window_days: 90
+  fail_on_zero_matches: true

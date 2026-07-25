@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/release-comms-agent/release.schema.json",
+  "title": "Release",
+  "description": "Canonical object. Both the internal email and the Resource Centre draft render from this and only this.",
+  "type": "object",
+  "required": ["release_id", "window_start", "window_end", "generated_at", "content_hash", "items"],
+  "properties": {
+    "release_id": { "type": "string", "examples": ["2026-W30"] },
+    "window_start": { "type": "string", "format": "date-time" },
+    "window_end": { "type": "string", "format": "date-time" },
+    "environment": { "type": "string", "enum": ["production", "staging"] },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "content_hash": {
+      "type": "string",
+      "description": "Stamped into every rendered artifact so published content can be reconciled against the approved draft."
+    },
+    "prompt_versions": {
+      "type": "object",
+      "description": "Recorded so an eval result is reproducible.",
+      "additionalProperties": { "type": "string" }
+    },
+    "config_hash": { "type": "string" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/ReleaseItem" } },
+    "review_notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "ReleaseItem": {
+      "type": "object",
+      "required": ["ticket_key", "raw_summary", "category", "audience_visibility", "review_state"],
+      "properties": {
+        "ticket_key": { "type": "string" },
+        "raw_summary": { "type": "string" },
+        "raw_description": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["new_feature", "enhancement", "bug_fix", "security", "internal", "reverted", "unknown"]
+        },
+        "category_source": { "type": "string", "enum": ["rule", "model"] },
+        "category_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "audience_visibility": { "type": "string", "enum": ["public", "internal_only", "suppressed"] },
+        "suppression_reason": { "type": ["string", "null"] },
+        "flag_state": { "type": "string", "enum": ["off", "partial", "on", "not_flagged"] },
+        "entitlement": { "type": "string", "examples": ["all", "Professional", "Enterprise", "beta_cohort"] },
+        "severity": { "type": ["string", "null"] },
+        "client_refs": { "type": "array", "items": { "$ref": "#/$defs/ClientRef" } },
+        "client_title": { "type": ["string", "null"], "maxLength": 70 },
+        "client_body": { "type": ["string", "null"] },
+        "relay_snippet": {
+          "type": ["string", "null"],
+          "description": "One approved sentence a CSM may send verbatim. Always null for category=security."
+        },
+        "media": { "type": "array", "items": { "$ref": "#/$defs/Media" } },
+        "redaction_findings": { "type": "array", "items": { "$ref": "#/$defs/RedactionFinding" } },
+        "review_state": { "type": "string", "enum": ["draft", "edited", "approved", "blocked"] },
+        "needs_human": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "category": { "const": "security" } }, "required": ["category"] },
+          "then": { "properties": { "relay_snippet": { "type": "null" } } }
+        }
+      ]
+    },
+    "ClientRef": {
+      "type": "object",
+      "required": ["confidence", "source"],
+      "properties": {
+        "client_id": { "type": ["string", "null"] },
+        "client_name": { "type": ["string", "null"] },
+        "reporter_name": { "type": ["string", "null"] },
+        "reporter_email": { "type": ["string", "null"] },
+        "filed_by_internal_staff": { "type": "boolean" },
+        "source": {
+          "type": "string",
+          "enum": ["custom_field", "linked_support_ticket", "label", "reporter_domain", "text_extraction", "unknown"]
+        },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low", "unknown"] },
+        "csm_owner": {
+          "type": ["string", "null"],
+          "description": "Joined from accounts.yaml. Never inferred."
+        }
+      }
+    },
+    "Media": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["image", "placeholder"] },
+        "url": { "type": ["string", "null"] },
+        "alt_text": { "type": "string" },
+        "source": { "type": "string", "enum": ["figma", "capture", "manual", "none"] }
+      }
+    },
+    "RedactionFinding": {
+      "type": "object",
+      "required": ["type", "severity"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["foreign_client_name", "internal_identifier", "cause_attribution", "security_detail",
+                   "roadmap_hint", "competitor_mention", "personal_data", "alarm_language"]
+        },
+        "excerpt": { "type": "string" },
+        "field": { "type": "string" },
+        "severity": { "type": "string", "enum": ["block", "review"] },
+        "raised_by": { "type": "string", "enum": ["deterministic", "model"] }
+      }
+    }
+  }
+}

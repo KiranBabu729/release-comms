@@ -1,0 +1,34 @@
+# The table that makes attribution and per-CSM routing work.
+# Without it this is just another release-note generator.
+
+accounts:
+  - client_id: ACC-1001
+    display_name: Northwind Logistics
+    domains: [northwind.example, northwind-group.example]
+    csm_owner: priya.raman@yourcompany.example
+    account_director: dan.okafor@yourcompany.example
+    tier: Enterprise
+
+  - client_id: ACC-1002
+    display_name: Halcyon Retail
+    domains: [halcyonretail.example]
+    csm_owner: marcus.li@yourcompany.example
+    account_director: dan.okafor@yourcompany.example
+    tier: Professional
+
+  - client_id: ACC-1003
+    display_name: Vantage Health
+    domains: [vantagehealth.example]
+    csm_owner: priya.raman@yourcompany.example
+    account_director: sofia.mendes@yourcompany.example
+    tier: Enterprise
+
+shared_domains:
+  # Domains that must never resolve to a single account.
+  - contractor.example
+  - gmail.com
+  - outlook.com
+
+validation:
+  require_csm_owner: true
+  fail_on_duplicate_domain: true

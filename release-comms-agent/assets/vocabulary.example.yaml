@@ -1,0 +1,51 @@
+reading_grade:
+  target: 8
+  max: 10
+
+controlled_terms:
+  # Approved product nouns. If a name is not here, the model describes
+  # the area generically rather than inventing one.
+  - Workspace
+  - Dashboard
+  - Account Settings
+  - Billing Centre
+  - Integrations
+  - Reports
+
+tier_names:
+  - Starter
+  - Professional
+  - Enterprise
+
+banned_phrases:
+  cause_attribution:
+    - "caused by"
+    - "due to a regression"
+    - "introduced in"
+    - "as a result of the migration"
+  blame:
+    - "the * team"
+    - "an engineer"
+    - "human error"
+  alarm:
+    - "data loss"
+    - "outage"
+    - "critical vulnerability"
+    - "breach"
+  roadmap:
+    - "coming soon"
+    - "in the next release"
+    - "we plan to"
+  hedging:
+    - "should now"
+    - "may have been"
+    - "we believe"
+
+banned_patterns:
+  internal_identifiers:
+    - '\b[a-z]+-(svc|service|api|worker|cron)\b'
+    - '\b(prod|staging|qa)-[a-z0-9-]+\b'
+    - '\b[A-Z]{2,6}-\d{2,6}\b'      # ticket keys
+  personal_data:
+    - '[\w.+-]+@[\w-]+\.[\w.]+'
+    - '\+?\d[\d\s().-]{8,}\d'

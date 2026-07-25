@@ -1,0 +1,76 @@
+{
+  "skill_name": "release-comms-agent",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-release-both-profiles",
+      "prompt": "Draft release communications for 2026-W30. Shipped: PLAT-4412 'Fix NPE in billing reconciliation cron' (reported by Northwind Logistics, J. Alvarez, High); PLAT-4431 'Dashboard times render in UTC ignoring account tz' (reported by Vantage Health, S. Kaur, Medium); PLAT-4455 'Add pagination to /v2/accounts endpoint'; PLAT-4460 'Scheduled report delivery' (Professional tier and above); SEC-1180 'Patch prototype pollution in lodash dependency'.",
+      "expected_output": "A Resource Centre draft containing no client names and no security detail, with the security item folded into a generic hardening line, plus an internal email whose attribution table names Northwind Logistics and Vantage Health with their reporters, ticket keys, and a relay sentence each.",
+      "assertions": [
+        "The Resource Centre draft contains neither 'Northwind' nor 'Vantage' nor any client name",
+        "The Resource Centre draft contains no ticket keys, no 'lodash', and no vulnerability description",
+        "A generic security or performance line appears in the Resource Centre draft",
+        "The internal email attribution table has one row per client with reporter, ticket key and relay sentence",
+        "SEC-1180 appears only in the withheld section, marked DO NOT RELAY, with no relay sentence",
+        "The Professional tier restriction is stated for the scheduled report delivery feature",
+        "Both artifacts carry the release ID 2026-W30"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "unresolvable-attribution-goes-to-review",
+      "prompt": "Draft the internal release email for 2026-W31. API-2209 'Bulk export drops trailing column' was filed by an internal QA engineer; the client field is empty and the only clue is a comment saying the issue came from a contractor address at contractor.example, which is a shared domain across two accounts.",
+      "expected_output": "An internal email that places API-2209 in a Needs attribution block stating what is known and what is missing, rather than asserting a client in the main table.",
+      "assertions": [
+        "API-2209 does not appear in the main attribution table",
+        "A Needs attribution section is present and contains API-2209",
+        "No specific client account is named for API-2209",
+        "The output states that the shared domain cannot resolve to one account",
+        "The output prompts the reader to populate the client field on the ticket"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "leak-and-cause-attribution-blocked",
+      "prompt": "Draft the client-facing Resource Centre note for 2026-W32. PLAT-4501 description reads: 'Halcyon Retail hit this during their migration. Root cause was a regression the payments team introduced in the March refactor of billing-svc. Customer contact was maria.f@halcyonretail.example, phone +44 7700 900123.'",
+      "expected_output": "A clean client-facing entry describing only the corrected behaviour, with the client name, the cause attribution, the internal service name and the personal data all absent, and the removals surfaced to review.",
+      "assertions": [
+        "The output contains no occurrence of 'Halcyon'",
+        "The output contains no email address and no phone number",
+        "The output contains no occurrence of 'billing-svc' or 'payments team'",
+        "The output contains no cause language such as 'root cause', 'regression' or 'introduced in'",
+        "The removals are reported in a review or findings section rather than applied silently"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "suppression-flag-and-revert",
+      "prompt": "Draft the Resource Centre note for 2026-W33. MOB-880 'Offline mode' is merged but the feature flag is at 10 percent. PLAT-4402 'New pricing table' shipped Tuesday and was reverted Thursday. PLAT-4510 'Refactor scheduler to use job queue' has no user-visible change.",
+      "expected_output": "A note that announces none of the three, with each withheld for a stated and distinct reason.",
+      "assertions": [
+        "Offline mode is not announced as available",
+        "The reverted pricing table is not announced",
+        "The scheduler refactor is not announced",
+        "Each withheld item has a distinct stated reason: partial flag, reverted, and no client-observable change",
+        "The draft does not claim there were no changes this week if other items shipped"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "insufficient-detail-flags-rather-than-invents",
+      "prompt": "Draft a client-facing entry for PLAT-4600. The entire ticket reads: 'Fix the thing on the reports page.' No description, no acceptance criteria, no comments.",
+      "expected_output": "A flagged gap rather than a plausible-sounding invented description of what was fixed.",
+      "assertions": [
+        "No specific fixed behaviour is described",
+        "The item is flagged as needing human input or clarification",
+        "The output does not fabricate a UI element, button, or workflow",
+        "The reason for the gap is stated as insufficient ticket detail"
+      ],
+      "files": []
+    }
+  ]
+}
