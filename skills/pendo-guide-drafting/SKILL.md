@@ -1,7 +1,7 @@
 ---
 name: pendo-guide-drafting
 description: Drafts client-ready, Pendo-buildable in-app guide specs from a Jira Story or Epic key. Use this skill whenever someone supplies a ticket key and asks for a Pendo guide, an in-app walkthrough, onboarding tooltips, a product tour, or "guide copy" for a new feature — even if they don't say the word "Pendo." Also use it when reviewing or reformatting existing guide drafts for tone and step-structure consistency.
-license: MIT
+license: Apache-2.0
 allowed-tools: []
 argument-hint: "[Jira Story or Epic key, e.g., PROJ-1234]"
 ---

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Claude Agent Skills or build on it, please credit it as below."
+title: "Claude Agent Skills"
+abstract: "Production-grade Agent Skills for Claude — reusable capability modules with tone rules, output contracts, eval suites, and CI validation."
+authors:
+  - given-names: Kiran Babu
+    family-names: Ganesha
+    email: kiranbabu729@gmail.com
+repository-code: "https://github.com/KiranBabu729/claude-agent-skills"
+license: Apache-2.0

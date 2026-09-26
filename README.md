@@ -1,6 +1,8 @@
 # Claude Agent Skills
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+*Built by Kiran Babu Ganesha.*
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-2-blue)](skills/)
 [![Validated](https://img.shields.io/badge/frontmatter-validated-brightgreen)](scripts/validate_skills.py)
 
@@ -159,5 +161,7 @@ and must pass the validator before merge.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Designed and built by **Kiran Babu Ganesha**. Apache License 2.0 — see [LICENSE](LICENSE).
+
+Use these skills, change them, ship them, commercially or not. If you redistribute them or anything built from them, keep the copyright line and include the [NOTICE](NOTICE) file. [CITATION.cff](CITATION.cff) shows how to credit them.
 

@@ -1,7 +1,7 @@
 ---
 name: release-comms-agent
 description: Turns a release window of closed Jira tickets into two reviewed drafts — a client-facing release note and an internal CSM email whose defect table attributes each fix to the client who reported it. Use this skill for weekly or per-release communication: release notes, "what shipped this week," Resource Centre updates, CSM or Account Director release emails, or any request to tell customers and account teams what changed. Use it whenever a request involves a release window, a fix version, or a batch of tickets rather than one ticket. For a single feature's in-app walkthrough or tooltip copy from one ticket key, use pendo-guide-drafting instead.
-license: MIT
+license: Apache-2.0
 allowed-tools: []
 argument-hint: "[release window or fix version, e.g., 2026-W30]"
 ---
